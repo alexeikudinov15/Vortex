@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    public bool canControl;
+    
     [SerializeField] private float speed;
     [SerializeField] private float jumpHeight;
 
@@ -37,7 +39,8 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        Input();
+        if (canControl)
+            Input();
     }
 
     private void Input()

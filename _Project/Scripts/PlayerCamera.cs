@@ -38,15 +38,14 @@ public class PlayerCamera : NetworkBehaviour // Наследуемся от Netw
         }
     }
 
+    private void Start()
+    {
+        cameraTransform = GameManager.Instance.activeCamera.transform;
+    }
+
     // Этот метод Mirror вызывает ТОЛЬКО для вашего локального игрока!
     public override void OnStartLocalPlayer()
     {
-        // Включаем камеру только для себя
-        if (cameraTransform != null)
-        {
-            cameraTransform.gameObject.SetActive(true);
-        }
-
         // Включаем ввод только для себя
         mouseLookAction.action.Enable();
         EnhancedTouchSupport.Enable();
